@@ -2,9 +2,8 @@
 
 বাংলায় হালখাতার বকেয়া তালিকা বানানো, সাজানো ও A4 পেজে PDF/প্রিন্ট করার একটি ছোট ওয়েব অ্যাপ। ফোনে **অ্যাপ হিসেবে ইনস্টল** করা যায় এবং ইন্টারনেট ছাড়াও চলে।
 
-> **🤖 AI দিয়ে তৈরি:** এই প্রজেক্টের কোড, PWA প্যাকেজিং, PDF এক্সপোর্ট ও আইকন [Anthropic](https://www.anthropic.com)-এর AI সহকারী **Claude**-এর সাহায্যে তৈরি। ব্যবহারের আগে নিজে যাচাই করে নিন। বিশেষ করে প্রিন্ট বা PDF করা তালিকার অঙ্ক ও নাম।
-
-*English: A Bengali "Halkhata" (traditional dues ledger) manager that runs fully in the browser, installs as a PWA, works offline and exports A4 PDFs. Built with the help of an AI assistant (Claude by Anthropic).*
+> **🤖 AI দিয়ে তৈরি:** এই প্রজেক্টের কোড, PWA প্যাকেজিং, PDF এক্সপোর্ট ও আইকন AI এর সাহায্যে তৈরি।
+*English: A Bengali "Halkhata" (traditional dues ledger) manager that runs fully in the browser, installs as a PWA, works offline and exports A4 PDFs. Built with the help of an AI assistant.*
 
 ---
 
@@ -32,46 +31,6 @@
 
 PDF বানাতে: গ্রামের **প্রিভিউ** খুলে **📥 PDF ডাউনলোড** বা **📤 শেয়ার** চাপুন।
 
-## 🚀 GitHub Pages-এ চালু করা
-
-1. এই ফাইলগুলো রিপোর **রুটে** রাখুন (`index.html` যেন সবার উপরের স্তরে থাকে)।
-2. **Settings → Pages → Source: Deploy from a branch → `main` / `(root)`** → Save।
-3. কয়েক মিনিট পর লিংক পাবেন: `https://<ইউজারনেম>.github.io/<রিপোর-নাম>/`
-
-## 🔄 আপডেট দেওয়ার নিয়ম
-
-নতুন `index.html` আপলোড করলে `sw.js`-এর প্রথম দিকের এই সংখ্যাটা বাড়ান, নইলে ফোন পুরোনো ভার্সন দেখাতে পারে:
-
-```js
-const VERSION = "halkhata-v2";   // → halkhata-v3, v4 ...
-```
-
-## 📁 ফাইলের কাঠামো
-
-```
-index.html              অ্যাপ (ফন্ট ও ছবি ভেতরেই embed করা)
-manifest.webmanifest    PWA ম্যানিফেস্ট
-sw.js                   অফলাইন ক্যাশ (service worker)
-css/tailwind.css        কম্পাইল করা Tailwind CSS
-css/fonts.css, fonts/   বাংলা ফন্ট (Hind Siliguri, Noto Sans/Serif Bengali, Amiri)
-js/                     SheetJS, jsPDF, html2canvas
-icons/                  অ্যাপ আইকন
-```
-
-## 🧰 ব্যবহৃত প্রযুক্তি
-
-| লাইব্রেরি / ফন্ট | কাজ | লাইসেন্স |
-|---|---|---|
-| [Tailwind CSS](https://tailwindcss.com) | স্টাইলিং | MIT |
-| [SheetJS (xlsx)](https://sheetjs.com) | Excel এক্সপোর্ট | Apache-2.0 |
-| [jsPDF](https://github.com/parallax/jsPDF) | PDF ফাইল তৈরি | MIT |
-| [html2canvas](https://html2canvas.hertzen.com) | ফল-ব্যাক রেন্ডারিং | MIT |
-| Hind Siliguri, Noto Sans/Serif Bengali, Amiri (via [Fontsource](https://fontsource.org)) | ফন্ট | SIL OFL 1.1 |
-
 ## ⚠️ ফন্ট নিয়ে সতর্কতা
 
 `index.html`-এ **SutonnyOMJ** ফন্ট embed করা আছে। এই ফন্টের লাইসেন্স/পুনর্বিতরণের শর্ত আমি যাচাই করিনি। রিপো পাবলিক রাখার আগে নিজে নিশ্চিত হয়ে নিন, প্রয়োজনে ফন্টটি সরিয়ে লাইসেন্সসহ অন্য বাংলা ফন্ট ব্যবহার করুন।
-
-## 📝 দাবিত্যাগ
-
-এটি ব্যক্তিগত/ছোট ব্যবসার ব্যবহারের জন্য বানানো একটি টুল, কোনো ওয়ারেন্টি ছাড়া দেওয়া হলো। হিসাব ও প্রিন্ট করা তালিকা ব্যবহারের আগে নিজে মিলিয়ে নিন।
